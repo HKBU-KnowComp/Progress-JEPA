@@ -70,7 +70,7 @@ class SaveCkptCallback(Callback):
     def _checkpoint_dir(self) -> Path:
         import stable_worldmodel as swm
 
-        return Path(swm.data.utils.get_cache_dir("checkpoints"), self.run_name)
+        return Path(swm.data.utils.get_cache_dir(sub_folder="checkpoints"), self.run_name)
 
     def _save(self, model, epoch):
         save_pretrained(
@@ -225,7 +225,7 @@ class PlanningEvalCallback(Callback):
         import stable_worldmodel as swm
 
         results_path = (
-            Path(swm.data.utils.get_cache_dir("checkpoints"))
+            Path(swm.data.utils.get_cache_dir(sub_folder="checkpoints"))
             / self.cfg.output_model_name
             / "planning_eval"
             / f"epoch_{epoch:03d}.txt"
