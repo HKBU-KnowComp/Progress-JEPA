@@ -1,0 +1,814 @@
+{
+  "dataset_name": "pusht_expert_train",
+  "seed": 20260928,
+  "goal_offset_steps": 25,
+  "indices": [
+    {
+      "episode": 52,
+      "start": 0
+    },
+    {
+      "episode": 136,
+      "start": 51
+    },
+    {
+      "episode": 213,
+      "start": 57
+    },
+    {
+      "episode": 358,
+      "start": 75
+    },
+    {
+      "episode": 520,
+      "start": 83
+    },
+    {
+      "episode": 585,
+      "start": 52
+    },
+    {
+      "episode": 597,
+      "start": 31
+    },
+    {
+      "episode": 828,
+      "start": 122
+    },
+    {
+      "episode": 871,
+      "start": 98
+    },
+    {
+      "episode": 990,
+      "start": 91
+    },
+    {
+      "episode": 1021,
+      "start": 59
+    },
+    {
+      "episode": 1027,
+      "start": 48
+    },
+    {
+      "episode": 1165,
+      "start": 18
+    },
+    {
+      "episode": 1383,
+      "start": 105
+    },
+    {
+      "episode": 1402,
+      "start": 54
+    },
+    {
+      "episode": 1518,
+      "start": 81
+    },
+    {
+      "episode": 1533,
+      "start": 91
+    },
+    {
+      "episode": 1551,
+      "start": 39
+    },
+    {
+      "episode": 1588,
+      "start": 19
+    },
+    {
+      "episode": 1657,
+      "start": 22
+    },
+    {
+      "episode": 1791,
+      "start": 21
+    },
+    {
+      "episode": 2044,
+      "start": 18
+    },
+    {
+      "episode": 2046,
+      "start": 96
+    },
+    {
+      "episode": 2244,
+      "start": 39
+    },
+    {
+      "episode": 2278,
+      "start": 73
+    },
+    {
+      "episode": 2280,
+      "start": 35
+    },
+    {
+      "episode": 2321,
+      "start": 14
+    },
+    {
+      "episode": 2485,
+      "start": 61
+    },
+    {
+      "episode": 2703,
+      "start": 9
+    },
+    {
+      "episode": 2719,
+      "start": 40
+    },
+    {
+      "episode": 2727,
+      "start": 72
+    },
+    {
+      "episode": 2790,
+      "start": 59
+    },
+    {
+      "episode": 2833,
+      "start": 75
+    },
+    {
+      "episode": 2890,
+      "start": 106
+    },
+    {
+      "episode": 2894,
+      "start": 12
+    },
+    {
+      "episode": 2928,
+      "start": 74
+    },
+    {
+      "episode": 3024,
+      "start": 175
+    },
+    {
+      "episode": 3105,
+      "start": 17
+    },
+    {
+      "episode": 3285,
+      "start": 72
+    },
+    {
+      "episode": 3333,
+      "start": 34
+    },
+    {
+      "episode": 3436,
+      "start": 49
+    },
+    {
+      "episode": 3593,
+      "start": 48
+    },
+    {
+      "episode": 3598,
+      "start": 79
+    },
+    {
+      "episode": 3646,
+      "start": 97
+    },
+    {
+      "episode": 3770,
+      "start": 67
+    },
+    {
+      "episode": 3791,
+      "start": 89
+    },
+    {
+      "episode": 3854,
+      "start": 46
+    },
+    {
+      "episode": 3861,
+      "start": 40
+    },
+    {
+      "episode": 3887,
+      "start": 32
+    },
+    {
+      "episode": 4067,
+      "start": 44
+    },
+    {
+      "episode": 4394,
+      "start": 0
+    },
+    {
+      "episode": 4428,
+      "start": 1
+    },
+    {
+      "episode": 4574,
+      "start": 40
+    },
+    {
+      "episode": 4651,
+      "start": 71
+    },
+    {
+      "episode": 4668,
+      "start": 70
+    },
+    {
+      "episode": 4818,
+      "start": 27
+    },
+    {
+      "episode": 4958,
+      "start": 69
+    },
+    {
+      "episode": 5024,
+      "start": 99
+    },
+    {
+      "episode": 5051,
+      "start": 101
+    },
+    {
+      "episode": 5146,
+      "start": 20
+    },
+    {
+      "episode": 5156,
+      "start": 46
+    },
+    {
+      "episode": 5247,
+      "start": 123
+    },
+    {
+      "episode": 5294,
+      "start": 42
+    },
+    {
+      "episode": 5311,
+      "start": 48
+    },
+    {
+      "episode": 5628,
+      "start": 25
+    },
+    {
+      "episode": 5702,
+      "start": 27
+    },
+    {
+      "episode": 5714,
+      "start": 9
+    },
+    {
+      "episode": 5785,
+      "start": 9
+    },
+    {
+      "episode": 5825,
+      "start": 12
+    },
+    {
+      "episode": 5970,
+      "start": 54
+    },
+    {
+      "episode": 6225,
+      "start": 107
+    },
+    {
+      "episode": 6326,
+      "start": 58
+    },
+    {
+      "episode": 6422,
+      "start": 9
+    },
+    {
+      "episode": 6583,
+      "start": 3
+    },
+    {
+      "episode": 6655,
+      "start": 29
+    },
+    {
+      "episode": 6684,
+      "start": 18
+    },
+    {
+      "episode": 6687,
+      "start": 5
+    },
+    {
+      "episode": 6853,
+      "start": 95
+    },
+    {
+      "episode": 6968,
+      "start": 14
+    },
+    {
+      "episode": 7457,
+      "start": 66
+    },
+    {
+      "episode": 7514,
+      "start": 133
+    },
+    {
+      "episode": 7629,
+      "start": 76
+    },
+    {
+      "episode": 7661,
+      "start": 8
+    },
+    {
+      "episode": 7721,
+      "start": 40
+    },
+    {
+      "episode": 7842,
+      "start": 16
+    },
+    {
+      "episode": 7976,
+      "start": 10
+    },
+    {
+      "episode": 8071,
+      "start": 109
+    },
+    {
+      "episode": 8140,
+      "start": 57
+    },
+    {
+      "episode": 8242,
+      "start": 16
+    },
+    {
+      "episode": 8365,
+      "start": 62
+    },
+    {
+      "episode": 8424,
+      "start": 41
+    },
+    {
+      "episode": 8438,
+      "start": 44
+    },
+    {
+      "episode": 8521,
+      "start": 71
+    },
+    {
+      "episode": 8550,
+      "start": 24
+    },
+    {
+      "episode": 8612,
+      "start": 71
+    },
+    {
+      "episode": 8789,
+      "start": 36
+    },
+    {
+      "episode": 9092,
+      "start": 56
+    },
+    {
+      "episode": 9306,
+      "start": 3
+    },
+    {
+      "episode": 9464,
+      "start": 7
+    },
+    {
+      "episode": 9548,
+      "start": 38
+    },
+    {
+      "episode": 9563,
+      "start": 58
+    },
+    {
+      "episode": 9570,
+      "start": 10
+    },
+    {
+      "episode": 9628,
+      "start": 12
+    },
+    {
+      "episode": 9637,
+      "start": 19
+    },
+    {
+      "episode": 9757,
+      "start": 74
+    },
+    {
+      "episode": 9966,
+      "start": 68
+    },
+    {
+      "episode": 10076,
+      "start": 15
+    },
+    {
+      "episode": 10153,
+      "start": 115
+    },
+    {
+      "episode": 10154,
+      "start": 112
+    },
+    {
+      "episode": 10186,
+      "start": 29
+    },
+    {
+      "episode": 10190,
+      "start": 70
+    },
+    {
+      "episode": 10194,
+      "start": 10
+    },
+    {
+      "episode": 10214,
+      "start": 128
+    },
+    {
+      "episode": 10402,
+      "start": 77
+    },
+    {
+      "episode": 10418,
+      "start": 39
+    },
+    {
+      "episode": 10420,
+      "start": 38
+    },
+    {
+      "episode": 10494,
+      "start": 140
+    },
+    {
+      "episode": 10690,
+      "start": 75
+    },
+    {
+      "episode": 10750,
+      "start": 50
+    },
+    {
+      "episode": 10815,
+      "start": 116
+    },
+    {
+      "episode": 10930,
+      "start": 47
+    },
+    {
+      "episode": 11064,
+      "start": 74
+    },
+    {
+      "episode": 11128,
+      "start": 69
+    },
+    {
+      "episode": 11304,
+      "start": 101
+    },
+    {
+      "episode": 11398,
+      "start": 136
+    },
+    {
+      "episode": 11768,
+      "start": 79
+    },
+    {
+      "episode": 11782,
+      "start": 49
+    },
+    {
+      "episode": 11931,
+      "start": 81
+    },
+    {
+      "episode": 12014,
+      "start": 6
+    },
+    {
+      "episode": 12042,
+      "start": 47
+    },
+    {
+      "episode": 12054,
+      "start": 69
+    },
+    {
+      "episode": 12097,
+      "start": 115
+    },
+    {
+      "episode": 12107,
+      "start": 49
+    },
+    {
+      "episode": 12262,
+      "start": 63
+    },
+    {
+      "episode": 12270,
+      "start": 114
+    },
+    {
+      "episode": 12352,
+      "start": 115
+    },
+    {
+      "episode": 12539,
+      "start": 85
+    },
+    {
+      "episode": 12620,
+      "start": 101
+    },
+    {
+      "episode": 12735,
+      "start": 37
+    },
+    {
+      "episode": 12741,
+      "start": 122
+    },
+    {
+      "episode": 12849,
+      "start": 46
+    },
+    {
+      "episode": 12871,
+      "start": 17
+    },
+    {
+      "episode": 12875,
+      "start": 5
+    },
+    {
+      "episode": 13404,
+      "start": 23
+    },
+    {
+      "episode": 13439,
+      "start": 6
+    },
+    {
+      "episode": 13443,
+      "start": 86
+    },
+    {
+      "episode": 13740,
+      "start": 22
+    },
+    {
+      "episode": 13747,
+      "start": 21
+    },
+    {
+      "episode": 13832,
+      "start": 30
+    },
+    {
+      "episode": 13990,
+      "start": 14
+    },
+    {
+      "episode": 14014,
+      "start": 146
+    },
+    {
+      "episode": 14073,
+      "start": 58
+    },
+    {
+      "episode": 14078,
+      "start": 29
+    },
+    {
+      "episode": 14187,
+      "start": 17
+    },
+    {
+      "episode": 14263,
+      "start": 7
+    },
+    {
+      "episode": 14323,
+      "start": 40
+    },
+    {
+      "episode": 14338,
+      "start": 51
+    },
+    {
+      "episode": 14401,
+      "start": 17
+    },
+    {
+      "episode": 14408,
+      "start": 31
+    },
+    {
+      "episode": 14492,
+      "start": 112
+    },
+    {
+      "episode": 14497,
+      "start": 90
+    },
+    {
+      "episode": 14637,
+      "start": 31
+    },
+    {
+      "episode": 14702,
+      "start": 16
+    },
+    {
+      "episode": 14711,
+      "start": 95
+    },
+    {
+      "episode": 14844,
+      "start": 31
+    },
+    {
+      "episode": 15185,
+      "start": 10
+    },
+    {
+      "episode": 15187,
+      "start": 128
+    },
+    {
+      "episode": 15348,
+      "start": 65
+    },
+    {
+      "episode": 15703,
+      "start": 82
+    },
+    {
+      "episode": 15787,
+      "start": 10
+    },
+    {
+      "episode": 15897,
+      "start": 38
+    },
+    {
+      "episode": 16025,
+      "start": 137
+    },
+    {
+      "episode": 16102,
+      "start": 159
+    },
+    {
+      "episode": 16112,
+      "start": 84
+    },
+    {
+      "episode": 16237,
+      "start": 168
+    },
+    {
+      "episode": 16240,
+      "start": 2
+    },
+    {
+      "episode": 16358,
+      "start": 50
+    },
+    {
+      "episode": 16528,
+      "start": 47
+    },
+    {
+      "episode": 16535,
+      "start": 38
+    },
+    {
+      "episode": 16710,
+      "start": 44
+    },
+    {
+      "episode": 16743,
+      "start": 48
+    },
+    {
+      "episode": 16758,
+      "start": 34
+    },
+    {
+      "episode": 17123,
+      "start": 34
+    },
+    {
+      "episode": 17314,
+      "start": 131
+    },
+    {
+      "episode": 17328,
+      "start": 112
+    },
+    {
+      "episode": 17365,
+      "start": 139
+    },
+    {
+      "episode": 17627,
+      "start": 114
+    },
+    {
+      "episode": 17663,
+      "start": 2
+    },
+    {
+      "episode": 17888,
+      "start": 83
+    },
+    {
+      "episode": 17942,
+      "start": 22
+    },
+    {
+      "episode": 18071,
+      "start": 24
+    },
+    {
+      "episode": 18185,
+      "start": 73
+    },
+    {
+      "episode": 18189,
+      "start": 20
+    },
+    {
+      "episode": 18205,
+      "start": 28
+    },
+    {
+      "episode": 18280,
+      "start": 5
+    },
+    {
+      "episode": 18386,
+      "start": 23
+    },
+    {
+      "episode": 18526,
+      "start": 6
+    },
+    {
+      "episode": 18544,
+      "start": 43
+    },
+    {
+      "episode": 18623,
+      "start": 66
+    },
+    {
+      "episode": 18665,
+      "start": 68
+    }
+  ],
+  "sampling": "200 distinct source episodes, probability proportional to valid-start count; uniform start within episode",
+  "excluded_source_episode_count": 246,
+  "original_manifest_sha256": {
+    "pusht_expert_train_val_seed20260714_n50.json": "4de13f985a67bbe787c5d54d5f6b098df0be0191debf6df9004b07919a90205b",
+    "pusht_expert_train_test_seed20260714_n200.json": "978ac299ee722b1ac5003bd4b52351c012357000534cd5b57faab17d0fd736fa"
+  },
+  "scope": "fresh goal instances; source trajectories can be present in representation training"
+}

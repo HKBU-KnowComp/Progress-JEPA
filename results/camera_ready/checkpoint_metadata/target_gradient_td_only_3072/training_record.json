@@ -1,0 +1,157 @@
+{
+  "training_seed": 3072,
+  "split_seed": 3072,
+  "torch_seed_at_initialization": 3072,
+  "initial_model_sha256": "35141c9602a5b59c99bd38fb4c141872291ed9defa2a877a2f8f6dc5132ca2c8",
+  "initial_backbone_sha256": "13d078ec34d3911fe25c17d75a2c2882658f177dc12f65c3af27703896b00c01",
+  "train_indices_sha256": "e400531c02005794f0d6ad9c04dad70ab722642f1091b41f811485807d4920b6",
+  "val_indices_sha256": "ed652a7eb2ffbcaac2ed26ea73d8f03508c3d0d10da47866dd54216e7a3ba20e",
+  "train_examples": 1447219,
+  "val_examples": 160802,
+  "torch_version": "2.8.0+cu128",
+  "finished": {
+    "epochs_completed": 10,
+    "global_step": 113060
+  },
+  "scientific_config": {
+    "model": {
+      "_target_": "jepa.JEPA",
+      "encoder": {
+        "_target_": "stable_pretraining.backbone.utils.vit_hf",
+        "size": "tiny",
+        "patch_size": 14,
+        "image_size": 224,
+        "pretrained": false,
+        "use_mask_token": false
+      },
+      "predictor": {
+        "_target_": "module.ARPredictor",
+        "num_frames": 3,
+        "input_dim": 192,
+        "hidden_dim": 192,
+        "output_dim": 192,
+        "depth": 6,
+        "heads": 16,
+        "mlp_dim": 2048,
+        "dim_head": 64,
+        "dropout": 0.1,
+        "emb_dropout": 0.0
+      },
+      "action_encoder": {
+        "_target_": "module.Embedder",
+        "input_dim": 10,
+        "emb_dim": 192
+      },
+      "projector": {
+        "_target_": "module.MLP",
+        "input_dim": 192,
+        "output_dim": 192,
+        "hidden_dim": 2048,
+        "norm_fn": {
+          "_target_": "torch.nn.BatchNorm1d",
+          "_partial_": true
+        }
+      },
+      "pred_proj": {
+        "_target_": "module.MLP",
+        "input_dim": 192,
+        "output_dim": 192,
+        "hidden_dim": 2048,
+        "norm_fn": {
+          "_target_": "torch.nn.BatchNorm1d",
+          "_partial_": true
+        }
+      },
+      "planning_cost_mode": "td_jepa",
+      "dist_head": {
+        "_target_": "module.QuasimetricHead",
+        "input_dim": 192,
+        "hidden_dim": 512,
+        "sym_dim": 128,
+        "asym_dim": 128
+      },
+      "planning_cost_mse_blend": 0.1
+    },
+    "loss": {
+      "prediction": {
+        "name": "mse",
+        "temperature": 0.1,
+        "label_smoothing": 0.1,
+        "normalize": true,
+        "latent_norm": "none",
+        "energy": "dot_product",
+        "queue_size": 0,
+        "temporal_exclusion_window": 0,
+        "mse_weight": 0.0,
+        "rollout_horizon": 5,
+        "rollout_weight": 0.0,
+        "td_weight": 1.0,
+        "td_negative_margin_scale": 1.0
+      },
+      "sigreg": {
+        "weight": 0.09,
+        "kwargs": {
+          "knots": 17,
+          "num_proj": 1024
+        }
+      }
+    },
+    "data": {
+      "dataset": {
+        "num_steps": 8,
+        "frameskip": 5,
+        "name": "pusht_expert_train.h5",
+        "keys_to_load": [
+          "pixels",
+          "action",
+          "proprio",
+          "state"
+        ],
+        "keys_to_cache": [],
+        "rdcc_nbytes": 268435456,
+        "rdcc_w0": 1.0
+      }
+    },
+    "optimizer": {
+      "type": "AdamW",
+      "lr": 5e-05,
+      "weight_decay": 0.001
+    },
+    "optimizer_protocol": {
+      "batches_per_epoch": 45224,
+      "optimizer_updates_per_epoch": 11306,
+      "total_optimizer_updates": 113060,
+      "scheduler": {
+        "type": "LinearWarmupCosineAnnealingLR",
+        "warmup_steps": 1130,
+        "max_steps": 113060,
+        "warmup_start_lr": 0.0,
+        "eta_min": 0.0
+      }
+    },
+    "loader": {
+      "batch_size": 32,
+      "num_workers": 4,
+      "persistent_workers": true,
+      "prefetch_factor": 2,
+      "pin_memory": false
+    },
+    "trainer": {
+      "max_epochs": 10,
+      "devices": 1,
+      "accelerator": "gpu",
+      "strategy": "auto",
+      "precision": "bf16-mixed",
+      "gradient_clip_val": 1.0,
+      "accumulate_grad_batches": 4,
+      "enable_checkpointing": false,
+      "enable_progress_bar": true,
+      "log_every_n_steps": 50,
+      "limit_train_batches": 45224
+    },
+    "history_size": 3,
+    "num_preds": 5,
+    "seed": 3072,
+    "split_seed": 3072
+  }
+}
