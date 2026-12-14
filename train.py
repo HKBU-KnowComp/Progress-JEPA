@@ -1,3 +1,4 @@
+import inspect
 import logging
 import os
 
@@ -309,9 +310,22 @@ def jepa_forward(self, batch, stage, cfg):
 @hydra.main(version_base=None, config_path="./config/train", config_name="lewm")
 def run(cfg):
     configure_training_runtime()
+    # Seed before Hydra constructs the encoder, predictor, and auxiliary heads.
+    # Manager's later seed call alone cannot reproduce already-created weights.
+    pl.seed_everything(int(cfg.seed), workers=True)
 
     dataset_cfg = OmegaConf.to_container(cfg.data.dataset, resolve=True)
     dataset_name = dataset_cfg.pop("name")
+    # The PyPI SWM 0.1.1 HDF5 reader fixes its chunk cache internally;
+    # some development versions accept these optional tuning arguments.
+    if str(dataset_name).endswith((".h5", ".hdf5")):
+        reader_args = inspect.signature(swm.data.HDF5Dataset).parameters
+        for key in ("rdcc_nbytes", "rdcc_w0"):
+            if key in dataset_cfg and key not in reader_args:
+                logging.getLogger(__name__).info(
+                    "HDF5 reader does not accept %s; using its default chunk cache", key
+                )
+                dataset_cfg.pop(key)
     cache_dir = os.environ.get("LOCAL_DATASET_DIR", None)
     dataset = swm.data.load_dataset(
         dataset_name, transform=None, cache_dir=cache_dir, **dataset_cfg
@@ -330,10 +344,17 @@ def run(cfg):
     transform = spt.data.transforms.Compose(*transforms)
     dataset.transform = transform
 
-    rnd_gen = torch.Generator().manual_seed(cfg.seed)
+    split_seed = cfg.get("split_seed")
+    rnd_gen = torch.Generator().manual_seed(
+        int(cfg.seed if split_seed is None else split_seed)
+    )
     train_set, val_set = spt.data.random_split(
         dataset, lengths=[cfg.train_split, 1 - cfg.train_split], generator=rnd_gen
     )
+    # An explicit split seed holds the data partition fixed across training seeds.
+    # Preserve the old generator sharing when this optional setting is absent.
+    if split_seed is not None:
+        rnd_gen = torch.Generator().manual_seed(int(cfg.seed))
 
     train = torch.utils.data.DataLoader(
         train_set, **cfg.loader, shuffle=True, drop_last=True, generator=rnd_gen
@@ -356,6 +377,39 @@ def run(cfg):
             "interval": "epoch",
         },
     }
+    if cfg.get("strict_optimizer_protocol", False):
+        # SPT's named-optimizer branch defaults frequency to 1 instead of
+        # inheriting Trainer.accumulate_grad_batches. Set it explicitly.
+        # Its scheduler runs per optimizer update, so also give it the true
+        # update budget rather than Lightning's manual-opt microbatch count.
+        accumulation = int(cfg.trainer.accumulate_grad_batches)
+        limit = cfg.trainer.get("limit_train_batches", 1.0)
+        batches = min(len(train), limit) if isinstance(limit, int) else int(len(train) * limit)
+        batches = (batches // accumulation) * accumulation
+        if batches <= 0:
+            raise ValueError("Training budget must contain one complete accumulation group")
+        steps = (batches // accumulation) * int(cfg.trainer.max_epochs)
+        optimizers["model_opt"].update(
+            frequency=accumulation,
+            interval="step",
+            scheduler_frequency=1,
+            scheduler={
+                "type": "LinearWarmupCosineAnnealingLR",
+                "warmup_steps": max(1, int(0.01 * steps)),
+                "max_steps": steps,
+                "warmup_start_lr": 0.0,
+                "eta_min": 0.0,
+            },
+        )
+        with open_dict(cfg):
+            # Avoid leaving a partial accumulation group at an epoch boundary.
+            cfg.trainer.limit_train_batches = batches
+            cfg.optimizer_protocol = {
+                "batches_per_epoch": batches,
+                "optimizer_updates_per_epoch": batches // accumulation,
+                "total_optimizer_updates": steps,
+                "scheduler": optimizers["model_opt"]["scheduler"],
+            }
 
     data_module = spt.data.DataModule(train=train, val=val)
     world_model = spt.Module(
@@ -383,6 +437,11 @@ def run(cfg):
         epoch_offset=int(cfg.get("checkpoint_epoch_offset", 0)),
     )
     callbacks = [object_dump_callback]
+    if cfg.get("record_reproducibility", False):
+        from reproducibility import TrainingAuditCallback, write_training_provenance
+
+        write_training_provenance(run_dir, cfg, world_model.model, train_set, val_set)
+        callbacks.append(TrainingAuditCallback(run_dir))
     if cfg.get("planning_eval", {}).get("enabled", False):
         callbacks.append(PlanningEvalCallback(cfg))
 
@@ -412,6 +471,7 @@ def run(cfg):
         module=world_model,
         data=data_module,
         ckpt_path=None,
+        seed=int(cfg.seed),
     )
     manager()
 

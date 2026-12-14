@@ -1,0 +1,56 @@
+{
+  "campaign": "tworoom_oracle_v1",
+  "created_at": "2026-10-03T13:46:12.459056+08:00",
+  "scope": "Independent simulator-derived discretized control-distance ranking diagnostic for three original paper checkpoints. No model training or test-time cost selection. Finite grid/action oracle; not an exact optimality claim for all continuous controls or a training-seed variability estimate.",
+  "sampling_seed": 20261003,
+  "goals": 128,
+  "sources_per_room": 8,
+  "sampling": "64 uniformly sampled goal positions without replacement per room; 8 sources without replacement in the same room and 8 in the other room for each goal; no demonstration labels or model predictions used for sampling.",
+  "grid_bounds": [
+    22.5,
+    202.5
+  ],
+  "grid_spacings": [
+    2.5,
+    1.25
+  ],
+  "primary_spacing": 2.5,
+  "geometry": {
+    "wall_axis": 1,
+    "wall_center": 112.0,
+    "wall_thickness": 10,
+    "door_centers": [
+      49.0
+    ],
+    "door_half_sizes": [
+      14.0
+    ],
+    "radius": 7.0,
+    "speed": 5.0,
+    "success_radius": 16.0
+  },
+  "graph": "Every pair of lattice nodes within componentwise 5 pixels is a candidate one-step action. Keep simulator-compatible transitions whose endpoint remains on the valid grid; all edges cost one simulator action. Reverse multisource shortest paths to states within the native <16 pixel goal region. Exact point target is secondary.",
+  "validation": "Replay every coarse-grid edge, 5000 fixed sampled fine-grid edges, and two shortest-path witnesses per first 16 goals at both resolutions. Independently recompute first 8 coarse goal-region distance arrays using deque BFS.",
+  "independent_bfs_goals": 8,
+  "witness_goals": 16,
+  "encode_batch_size": 32,
+  "primary_metric": "Mean of 128 within-goal Spearman correlations with 2.5-pixel goal-region graph distance; compare learned TD cost with L2 on the same original TD checkpoint.",
+  "primary_metric_key": "2.5/goal_region_steps/all",
+  "secondary_metrics": [
+    "pooled Spearman",
+    "within-goal pairwise ranking accuracy, excluding oracle ties and giving predicted ties 0.5 credit",
+    "LeWM L2 and RC-aux L2",
+    "physical Euclidean distance",
+    "same-room and cross-room strata",
+    "1.25-pixel grid refinement",
+    "exact point-goal graph distances"
+  ],
+  "bootstrap_seed": 20261003,
+  "bootstrap_draws": 5000,
+  "models": {
+    "td": "checkpoints/td/weights_epoch_10.pt",
+    "lewm": "checkpoints/lewm/weights_epoch_10.pt",
+    "rc_aux": "checkpoints/rc_aux/weights_epoch_10.pt"
+  },
+  "artifact_budget_gib": 1
+}

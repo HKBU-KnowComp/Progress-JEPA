@@ -1,0 +1,225 @@
+{
+  "note": "Model configurations and training records accompany the checkpoint hashes. A null download_url indicates that this release has no download link for those weights.",
+  "checkpoints": [
+    {
+      "study": "target_gradient",
+      "arm": "lewm_window8",
+      "training_seed": 3072,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "85d73fe6d7e656722b7e45d2ee4c8c9dcddc2dde73248c60cafb929a642e87d0",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_lewm_window8_3072/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_lewm_window8_3072/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "lewm_window8",
+      "training_seed": 3073,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "1e4f84ca9c780c5a46214e268143eb548e5dadad36c8a88e768101ce043fea26",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_lewm_window8_3073/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_lewm_window8_3073/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "lewm_window8",
+      "training_seed": 3074,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "63b2942e2cb7f640a98b89d141b412eddf19c7d97fb0ff6343ecb1044992f078",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_lewm_window8_3074/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_lewm_window8_3074/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "rollout_only",
+      "training_seed": 3072,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "dc3ed6fb4a8f3e7dad3da83e92e7106a4fd5aebc2f6c23ab4456b5ebe418b697",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_rollout_only_3072/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_rollout_only_3072/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "rollout_only",
+      "training_seed": 3073,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "0363e7eb65210e9a1e5e2fd9b04382a9fa30501b9a67befd0435178b9f69cb5b",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_rollout_only_3073/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_rollout_only_3073/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "rollout_only",
+      "training_seed": 3074,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "1920df462e4fa169e2f2b90555d92c9510ad7f75ffa2b271877db2690ee77a31",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_rollout_only_3074/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_rollout_only_3074/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "td_only",
+      "training_seed": 3072,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "810e5fa4b17ec8dd477525df542a3e26a371dba233086ee0dd44a657b0873454",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_td_only_3072/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_td_only_3072/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "td_only",
+      "training_seed": 3073,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "a65292c2dcdbd0ff2689900d5068c51648f80b0a905262cba84deba96e13d318",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_td_only_3073/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_td_only_3073/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "td_only",
+      "training_seed": 3074,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "cbd6a9ddf7c417fece0b9319bdf93195e1c616945d90c3d3058d370ea005cab8",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_td_only_3074/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_td_only_3074/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "td_rollout",
+      "training_seed": 3072,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "3458c26468495fd61c82d6458c2e4c1d97cbd84f1cb204cdd186f2176d3c4eab",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_td_rollout_3072/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_td_rollout_3072/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "td_rollout",
+      "training_seed": 3073,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "79a955acacb342cc8ac948663b257cfafdb4a5508a728122952b51fb90c0c870",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_td_rollout_3073/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_td_rollout_3073/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "target_gradient",
+      "arm": "td_rollout",
+      "training_seed": 3074,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "c98cc20b94754782891eea6278aa724820a69e76aa8d5558589e1808788645ba",
+      "config": "results/camera_ready/checkpoint_metadata/target_gradient_td_rollout_3074/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/target_gradient_td_rollout_3074/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "td_rollout",
+      "training_seed": 3072,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "1e162da28927aa5e61dcf1846cbf8854ed05b17abb24f4191b8ad94aa86910a9",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3072/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3072/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "td_rollout",
+      "training_seed": 3073,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "8108abc11a81bc946428e5f0e51529ed05e09712d7c79f97506dd49001a7101c",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3073/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3073/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "td_rollout",
+      "training_seed": 3074,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "f1a281ce725ea59f5ec332b1e5f2b497e12c9cd023b2f3cf4cafdcc00148f98d",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3074/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3074/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "td_rollout",
+      "training_seed": 3075,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "6eacef03beb7811d1fee75f67098c877bfd68f8360ecc00a3077cd333c1cc446",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3075/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3075/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "td_rollout",
+      "training_seed": 3076,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "00225268ab88283e8b47ac6ac21bef97b0e42e7afb98f20bc443542fee966257",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3076/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_td_rollout_3076/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "rc_aux",
+      "training_seed": 3072,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "5b72dca23d5b1597d3f8bbc93d708734b24008db06c4eb40ea62c63b3c3a9c5f",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3072/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3072/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "rc_aux",
+      "training_seed": 3073,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "4c334baf26e3914e43fb74967a5bb0694b9a95d4162b967d261a171fcbe25142",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3073/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3073/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "rc_aux",
+      "training_seed": 3074,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "97fb30c10c6eace5742a39054c7d7e06fb70bae583a965ee8cbd33e36e402c6c",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3074/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3074/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "rc_aux",
+      "training_seed": 3075,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "3de6dcabad4a20a4ec2e6cf87fea452672827db6a6d48d22e4518d380d57baa1",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3075/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3075/training_record.json",
+      "download_url": null
+    },
+    {
+      "study": "stop_gradient",
+      "arm": "rc_aux",
+      "training_seed": 3076,
+      "filename": "weights_epoch_10.pt",
+      "sha256": "34be19750106267bd683406eeb2cfd6eb306be6f07e83cf8a9468953a1051802",
+      "config": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3076/config.json",
+      "record": "results/camera_ready/checkpoint_metadata/stop_gradient_rc_aux_3076/training_record.json",
+      "download_url": null
+    }
+  ]
+}
